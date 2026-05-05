@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holcim – Resultados NPS 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy:       #0D2240;
+    --blue:       #009FDB;
+    --celeste:    #4DC8E8;
+    --green-dark: #2E8B4A;
+    --green-mid:  #5BBD6E;
+    --red:        #C0392B;
+    --amber:      #D4820A;
+    --white:      #FFFFFF;
+    --callout-bg: #E8F4FA;
+    --callout-green: #EAF6EE;
+    --callout-red:   #FDECEA;
+    --callout-amber: #FEF3DC;
+    --border:     #C5DFF0;
+    --text-dark:  #0D2240;
+    --text-body:  #3A3A3A;
+    --text-muted: #6B7280;
+  }
+
+  body {
+    font-family: 'Open Sans', sans-serif;
+    background: var(--white);
+    color: var(--text-body);
+    width: 900px;
+    margin: 0 auto;
+    box-shadow: 0 8px 40px rgba(13,34,64,0.18);
+  }
+
+  /* ══ HEADER BAR ══ */
+  .header-bar {
+    background: var(--navy);
+    padding: 16px 36px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .logo-icon { flex-shrink: 0; width: 44px; height: 44px; }
+
+  .logo-wordmark {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .logo-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .logo-divider {
+    width: 1px;
+    height: 30px;
+    background: rgba(255,255,255,0.28);
+    flex-shrink: 0;
+  }
+
+  .logo-subtitle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.72);
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  /* ══ TITLE BLOCK ══ */
+  .title-block {
+    background: var(--white);
+    padding: 26px 40px 22px 40px;
+    border-bottom: 4px solid var(--navy);
+  }
+
+  .caso-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 12px;
+  }
+
+  .caso-label::before {
+    content: '';
+    display: inline-block;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--celeste);
+  }
+
+  .main-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 33px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+    color: var(--text-dark);
+    line-height: 1.1;
+  }
+
+  .main-title span { color: var(--blue); }
+
+  /* ══ KPI STRIP ══ */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    background: var(--navy);
+    border-bottom: 3px solid var(--blue);
+  }
+
+  .kpi-cell {
+    padding: 14px 10px 12px;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .kpi-cell:last-child { border-right: none; }
+
+  .kpi-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 7.5px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .kpi-value {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--celeste);
+  }
+
+  .kpi-value.green   { color: #5BD98C; }
+  .kpi-value.red     { color: #FF7B72; }
+  .kpi-value.amber   { color: #FFD166; }
+  .kpi-value.white   { color: var(--white); }
+
+  .kpi-sub {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 9px;
+    color: rgba(255,255,255,0.42);
+    margin-top: 4px;
+    line-height: 1.3;
+  }
+
+  /* ══ TWO COLUMN BODY ══ */
+  .body-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--white);
+  }
+
+  .col-left {
+    padding: 28px 32px 28px 40px;
+    border-right: 1px solid var(--border);
+  }
+
+  .col-right {
+    padding: 28px 40px 28px 32px;
+  }
+
+  p {
+    font-size: 12.5px;
+    line-height: 1.72;
+    color: var(--text-body);
+    margin-bottom: 13px;
+  }
+
+  /* ── SECTION HEADING ── */
+  .section-heading {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin: 18px 0 10px 0;
+    line-height: 1.3;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--celeste);
+  }
+
+  .section-heading:first-child { margin-top: 0; }
+
+  /* ── NPS CIRCLES EVOLUTION ── */
+  .circles-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    margin: 16px 0 20px;
+  }
+
+  .circle-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .circle {
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .circle-sm  { width: 72px;  height: 72px;  font-size: 16px; background: var(--celeste); }
+  .circle-md  { width: 86px;  height: 86px;  font-size: 19px; background: var(--blue); }
+  .circle-lg  { width: 100px; height: 100px; font-size: 22px; background: var(--navy); box-shadow: 0 0 0 4px var(--blue); }
+  .circle-xl  {
+    width: 118px; height: 118px; font-size: 26px;
+    background: var(--navy);
+    box-shadow: 0 0 0 4px var(--celeste);
+    position: relative;
+  }
+
+  .circle-xl::after {
+    content: '2026';
+    position: absolute;
+    bottom: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+
+  .circle-year {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .circle-year.current { color: var(--navy); font-size: 12px; font-weight: 700; }
+
+  /* ── TREND BADGE ── */
+  .trend-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #EAF6EE;
+    border: 1px solid #A8DDB8;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin-bottom: 16px;
+  }
+
+  .trend-badge.neutral {
+    background: var(--callout-bg);
+    border-color: var(--celeste);
+    color: var(--blue);
+  }
+
+  /* ── HIGHLIGHT ITEM (numbered) ── */
+  .highlight-list {
+    margin: 12px 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .highlight-item {
+    display: flex;
+    align-items: stretch;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .highlight-num {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .highlight-text {
+    background: var(--callout-bg);
+    padding: 9px 13px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.45;
+    flex: 1;
+  }
+
+  /* ── RESULT BLOCKS ── */
+  .result-block {
+    margin: 9px 0;
+    padding: 10px 14px;
+    background: var(--callout-bg);
+    border-left: 4px solid var(--blue);
+    border-radius: 0 4px 4px 0;
+  }
+
+  .result-block.green-border { border-left-color: var(--green-dark); background: var(--callout-green); }
+  .result-block.red-border   { border-left-color: var(--red);        background: var(--callout-red); }
+  .result-block.amber-border { border-left-color: var(--amber);      background: var(--callout-amber); }
+
+  .result-block p {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    margin: 0 0 3px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .result-highlight {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+
+  .result-highlight .accent      { color: var(--blue); }
+  .result-highlight .green-val   { color: var(--green-dark); }
+  .result-highlight .red-val     { color: var(--red); }
+  .result-highlight .amber-val   { color: var(--amber); }
+
+  /* ── EXCLAMATION CALLOUT ── */
+  .exclamation {
+    background: var(--navy);
+    color: var(--white);
+    padding: 11px 14px 11px 20px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    margin: 12px 0;
+    line-height: 1.5;
+    border-radius: 4px;
+    position: relative;
+  }
+
+  .exclamation::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    background: var(--blue);
+    border-radius: 4px 0 0 4px;
+  }
+
+  /* ── MINI BAR CHART ── */
+  .mini-chart {
+    margin: 14px 0;
+    background: #F4F8FB;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 14px 14px 10px;
+  }
+
+  .mini-chart-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .bar-group { margin-bottom: 9px; }
+
+  .bar-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3px;
+  }
+
+  .bar-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9.5px;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+
+  .bar-val {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+  }
+
+  .bar-track {
+    background: #DDE8F0;
+    border-radius: 2px;
+    height: 7px;
+    width: 100%;
+    display: flex;
+    gap: 3px;
+    overflow: hidden;
+  }
+
+  .bar-fill-25 { background: var(--blue);       border-radius: 2px; }
+  .bar-fill-26 { background: var(--green-dark);  border-radius: 2px; }
+
+  .bar-legend {
+    display: flex;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  .bar-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 9px;
+    color: var(--text-muted);
+  }
+
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 1px;
+  }
+
+  /* ── LOWLIGHTS LIST ── */
+  .lowlight-list {
+    margin: 8px 0 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .lowlight-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--text-body);
+  }
+
+  .lowlight-icon {
+    flex-shrink: 0;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    margin-top: 1px;
+  }
+
+  .icon-red    { background: var(--callout-red);   color: var(--red); }
+  .icon-amber  { background: var(--callout-amber);  color: var(--amber); }
+
+  /* ══ DIVIDER ══ */
+  .col-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 14px 0;
+  }
+
+  /* ══ FOOTNOTES ══ */
+  .footnotes-section {
+    background: #EEF4F9;
+    border-top: 1px solid var(--border);
+    padding: 13px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 40px;
+  }
+
+  .footnote {
+    font-size: 10px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  /* ══ FOOTER BAR ══ */
+  .footer-bar {
+    background: var(--navy);
+    padding: 12px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-bar .page-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: rgba(255,255,255,0.35);
+  }
+
+  .footer-bar .brand {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9.5px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .footer-bar .year-badge {
+    background: var(--blue);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 2px;
+    letter-spacing: 1px;
+  }
+
+  sup { font-size: 8px; vertical-align: super; }
+  strong { font-weight: 700; color: var(--text-dark); }
+  em { font-style: italic; }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<div class="header-bar">
+  <svg class="logo-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 4C17 4 14.5 6.5 14.5 9.5V20.5C14.5 23.5 17 26 20 26C23 26 25.5 23.5 25.5 20.5V9.5C25.5 6.5 23 4 20 4Z" fill="#009FDB"/>
+    <path d="M22 9.5C22 8.67 21.33 8 20.5 8C19.67 8 19 8.67 19 9.5V20.5C19 21.33 19.67 22 20.5 22C21.33 22 22 21.33 22 20.5V9.5Z" fill="#0D2240"/>
+    <path d="M26 19C23 19 20.5 21.5 20.5 24.5V35.5C20.5 38.5 23 41 26 41C29 41 31.5 38.5 31.5 35.5V24.5C31.5 21.5 29 19 26 19Z" fill="#5BBD6E"/>
+    <path d="M28 24.5C28 23.67 27.33 23 26.5 23C25.67 23 25 23.67 25 24.5V35.5C25 36.33 25.67 37 26.5 37C27.33 37 28 36.33 28 35.5V24.5Z" fill="#0D2240"/>
+  </svg>
+  <div class="logo-wordmark">
+    <div class="logo-name">HOLCIM</div>
+    <div class="logo-divider"></div>
+    <div class="logo-subtitle">Americas Business<br>Services</div>
+  </div>
+</div>
+
+<!-- ══ TITLE BLOCK ══ -->
+<div class="title-block">
+  <div class="caso-label">Dashboard Ejecutivo · 2026</div>
+  <h1 class="main-title">Resultados <span>NPS</span> 2026<br>Experiencia y Recomendación del Cliente</h1>
+</div>
+
+<!-- ══ KPI STRIP ══ -->
+<div class="kpi-strip">
+  <div class="kpi-cell">
+    <div class="kpi-label">NPS Global</div>
+    <div class="kpi-value">81%</div>
+    <div class="kpi-sub">Clase Mundial · Estable</div>
+  </div>
+  <div class="kpi-cell">
+    <div class="kpi-label">Promotores</div>
+    <div class="kpi-value green">81%</div>
+    <div class="kpi-sub">De 401 encuestas</div>
+  </div>
+  <div class="kpi-cell">
+    <div class="kpi-label">Detractores</div>
+    <div class="kpi-value red">1.5%</div>
+    <div class="kpi-sub">6 sobre 401</div>
+  </div>
+  <div class="kpi-cell">
+    <div class="kpi-label">Total Encuestas</div>
+    <div class="kpi-value white">401</div>
+    <div class="kpi-sub">Efectividad 45%</div>
+  </div>
+  <div class="kpi-cell">
+    <div class="kpi-label">Alertas Cerradas</div>
+    <div class="kpi-value green">89%</div>
+    <div class="kpi-sub">126 alertas gestionadas</div>
+  </div>
+  <div class="kpi-cell">
+    <div class="kpi-label">SLA Detractores</div>
+    <div class="kpi-value amber">41%</div>
+    <div class="kpi-sub">Cierre ≤ 3 días hábiles</div>
+  </div>
+</div>
+
+<!-- ══ BODY ══ -->
+<div class="body-columns">
+
+  <!-- ════ LEFT COLUMN ════ -->
+  <div class="col-left">
+
+    <div class="section-heading" style="margin-top:0;">Evolución del NPS · 2022 – 2026</div>
+
+    <p>Holcim Colombia mantiene en 2026 su posición de <strong>clase mundial</strong>, sosteniendo un NPS de <strong>81%</strong>, resultado estable frente a 2025, con una base de 401 encuestas y una mejora sustancial en la calidad de los datos recolectados.</p>
+
+    <div class="trend-badge neutral">↔ NPS 2025: 81% → NPS 2026: 81% · Resultado estable</div>
+
+    <div class="circles-row">
+      <div class="circle-wrap">
+        <div class="circle circle-sm">75%</div>
+        <div class="circle-year">2022</div>
+      </div>
+      <div class="circle-wrap">
+        <div class="circle circle-md">80%</div>
+        <div class="circle-year">2023</div>
+      </div>
+      <div class="circle-wrap">
+        <div class="circle circle-lg">82%</div>
+        <div class="circle-year">2024</div>
+      </div>
+      <div class="circle-wrap" style="margin-bottom:18px;">
+        <div class="circle circle-xl">81%</div>
+        <div class="circle-year current" style="margin-top:6px;">&nbsp;</div>
+      </div>
+    </div>
+
+    <div class="col-divider" style="margin-top:6px;"></div>
+
+    <div class="section-heading">NPS por Unidad de Negocio</div>
+
+    <div class="mini-chart">
+      <div class="mini-chart-title">Comparativo 2025 vs 2026 (%)</div>
+
+      <div class="bar-group">
+        <div class="bar-label-row">
+          <span class="bar-label">Concreto</span>
+          <span class="bar-val"><span style="color:var(--blue);">62%</span> → <span style="color:var(--green-dark);">80%</span> ↑</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill-25" style="width:62%;"></div>
+          <div class="bar-fill-26" style="width:18%;"></div>
+        </div>
+      </div>
+
+      <div class="bar-group">
+        <div class="bar-label-row">
+          <span class="bar-label">Dispensa</span>
+          <span class="bar-val"><span style="color:var(--blue);">46%</span> → <span style="color:var(--green-dark);">80%</span> ↑ +34 pts</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill-25" style="width:46%;"></div>
+          <div class="bar-fill-26" style="width:34%;"></div>
+        </div>
+      </div>
+
+      <div class="bar-group">
+        <div class="bar-label-row">
+          <span class="bar-label">Cemento</span>
+          <span class="bar-val"><span style="color:var(--blue);">90%</span> → <span style="color:var(--amber);">83%</span> ↓</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill-25" style="width:83%; background:var(--amber);"></div>
+          <div style="width:7%; background:#FFD166; border-radius:2px;"></div>
+        </div>
+      </div>
+
+      <div class="bar-legend">
+        <div class="bar-legend-item">
+          <div class="legend-dot" style="background:var(--blue);"></div> 2025
+        </div>
+        <div class="bar-legend-item">
+          <div class="legend-dot" style="background:var(--green-dark);"></div> Crecimiento 2026
+        </div>
+        <div class="bar-legend-item">
+          <div class="legend-dot" style="background:var(--amber);"></div> Reducción
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ════ RIGHT COLUMN ════ -->
+  <div class="col-right">
+
+    <div class="section-heading" style="margin-top:0;">Highlights · Principales Mejoras</div>
+
+    <div class="highlight-list">
+      <div class="highlight-item">
+        <div class="highlight-num">1</div>
+        <div class="highlight-text">
+          <strong>Dispensa +34 pts · Récord 2026</strong><br>
+          Estabilización comercial y fortalecimiento del asesor como socio de negocio. Canal con mayor crecimiento del portafolio.
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-num">2</div>
+        <div class="highlight-text">
+          <strong>Concreto: mejor unidad · 80%</strong> ↑ desde 62% en 2025<br>
+          Mejor desempeño absoluto entre unidades de negocio.
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-num">3</div>
+        <div class="highlight-text">
+          <strong>Contactabilidad mejorada</strong><br>
+          Mayor representatividad de la muestra (86 encuestas exitosas), mitigando rotación de asesores y falta de seguimiento.
+        </div>
+      </div>
+    </div>
+
+    <div class="exclamation">¡89% de las 126 alertas NPS fueron gestionadas y cerradas con éxito!</div>
+
+    <div class="section-heading">Lowlights · Riesgos y Variaciones Negativas</div>
+
+    <div class="lowlight-list">
+      <div class="lowlight-item">
+        <div class="lowlight-icon icon-red">▼</div>
+        <div><strong>Logística:</strong> Esperas de 3–4 horas y falta de stock impactan la satisfacción de los Grupos B y C.</div>
+      </div>
+      <div class="lowlight-item">
+        <div class="lowlight-icon icon-amber">!</div>
+        <div><strong>Fricción administrativa:</strong> Errores en facturación y notas de crédito afectan la percepción del cliente.</div>
+      </div>
+      <div class="lowlight-item">
+        <div class="lowlight-icon icon-red">▼</div>
+        <div><strong>Cemento:</strong> Baja de 90% → 83%. Dependencia humana vs. eficiencia de procesos sistematizados.</div>
+      </div>
+    </div>
+
+    <div class="col-divider"></div>
+
+    <div class="section-heading">Resultados Operativos Clave</div>
+
+    <div class="result-block green-border">
+      <p>Mejor unidad de negocio</p>
+      <span class="result-highlight"><span class="green-val">Concreto: 80%</span> &nbsp;↑ desde 62% en 2025</span>
+    </div>
+
+    <div class="result-block red-border">
+      <p>Principales causas de detracción</p>
+      <span class="result-highlight"><span class="red-val">Logística · Facturación · Dependencia humana</span></span>
+    </div>
+
+    <div class="result-block amber-border">
+      <p>SLA detractores · Cierre ≤ 3 días</p>
+      <span class="result-highlight"><span class="amber-val">41%</span> &nbsp;— Requiere plan de mejora urgente</span>
+    </div>
+
+    <div class="result-block">
+      <p>Dispensa · Encuestas exitosas (variación)</p>
+      <span class="result-highlight">58 → <span class="accent">33 encuestas</span> · Volumen a monitorear</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ FOOTNOTES ══ -->
+<div class="footnotes-section">
+  <div class="footnote">
+    <sup>*</sup> NPS 2026 corresponde a operaciones Colombia, Centroamérica y Caribe (excluye Holcim USA). Total encuestas: 401. Efectividad de contacto: 45%. Alertas NPS gestionadas: 126 (89% cerradas).
+  </div>
+  <div class="footnote">
+    Referencia de clase mundial: Bain &amp; Co sugieren &gt;20% bueno, &gt;50% excelente y &gt;80% de clase mundial. Benchmark industria construcción: 45% (Retently). SLA detractores: cierre de alerta en ≤ 3 días hábiles (resultado actual: 41%).
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<div class="footer-bar">
+  <div class="page-num">2026</div>
+  <div class="brand">Holcim · Reporte Integrado 2026</div>
+  <div class="year-badge">NPS · 2026</div>
+</div>
+
+</body>
+</html>
